@@ -26,7 +26,7 @@ I build LLM and multi-agent systems, and I specialise in the part most teams ski
 
 **Core Expertise:**
 - 🔬 **Evaluation design for generative systems** — rubrics against expert-built ground truth, reference labels checked against geometry, pre-registered acceptance criteria, an LLM judge checked against my own blind labels
-- 🤖 **LLM fine-tuning** — LoRA, DPO, PEFT (12.16M trainable parameters, 5.5× lower validation loss than the prompt-tuning control, zero API cost)
+- 🤖 **LLM fine-tuning** — LoRA, DPO, PEFT (12.16M trainable parameters; LoRA cut validation perplexity from 3.02 to 1.98 on held-out instructions, zero API cost)
 - 🕸️ **Agentic & multi-agent systems** — LangChain, LangGraph, orchestrator/sub-agent architectures executing against a live external application
 - 📈 **Observability** — MLflow run tracking, Arize Phoenix tracing, span-level reading of agent traces
 - 🧪 **Controlled experiments** — one variable at a time, negative results reported at the same length as positive ones
@@ -74,7 +74,7 @@ I build LLM and multi-agent systems, and I specialise in the part most teams ski
 ## 🌟 Featured Projects
 
 ### 🤖 1. Synthetic-Instruction-Tuner — Zero-Cost LLM Fine-Tuning (Nov 2025 – Jan 2026)
-**LoRA reached 5.5× lower validation loss than Prompt Tuning on identical data** — no seed dataset, no paid API, no human labelling at any stage
+**LoRA cut validation perplexity from 3.02 (base model) to 1.98 on 100 held-out instructions, three seeds; prompt tuning ended worse than the base** — no seed dataset, no paid API, no human labelling at any stage
 
 **Challenge:** Fine-tune an instruction-following model without API costs or human annotation — and build it so each method's contribution is separately *measured* rather than asserted as a stack.
 
@@ -94,16 +94,18 @@ I build LLM and multi-agent systems, and I specialise in the part most teams ski
 5. **Prompt Tuning** *(head-to-head control, same data and hardware)* — 20 virtual tokens, **61,440 parameters: a 198× smaller adapter budget**
 6. **DPO Alignment** — beta=0.1, single epoch on the 540/60 preference split, frozen SFT model as reference
 
-**Results — measured, from committed training configs:**
+**Results — measured:**
 
-| Method | Trainable params | Val loss | Peak VRAM | Wall time |
+| Method | Trainable params | Val perplexity (3 seeds) | Peak VRAM | Wall time (A100) |
 |---|---|---|---|---|
-| **LoRA SFT** (r=8) | 12,156,928 (0.67%) | **0.54** | 5.3 GB | 8.2 min |
-| Prompt Tuning (20 tokens) | 61,440 (0.003%) | 2.98 | 5.9 GB | 18.8 min |
-| **DPO** (on top of SFT) | 12,156,928 (0.67%) | 0.55 | **4.7 GB** | **2.2 min** |
+| **LoRA SFT** (r=8) | 12,156,928 (0.67%) | **1.98** | 5.3 GB | 8.2 min |
+| Prompt Tuning (20 tokens) | 61,440 (0.003%) | 3.62 (base model: 3.02) | 5.9 GB | 18.8 min |
+| **DPO** (on top of SFT) | 12,156,928 (0.67%) | not scored | **4.7 GB** | **2.2 min** |
 
-- **Adapter capacity dominated at 3B scale** — Prompt Tuning's 61K parameters could not fit the instruction distribution despite training more than twice as long. The 198× larger budget was worth it.
-- **Preference alignment was nearly free** — single-epoch DPO in ~2 minutes at 4.7 GB peak, holding validation loss at SFT level
+*Perplexity from a retrain on a split with no instruction shared between training and validation (815 / 100 rows, free Colab T4, Nov 2026); memory and time from the original A100 runs.*
+
+- **Adapter capacity dominated at 3B scale** — Prompt Tuning's 61K parameters ended worse than the untuned base model in all three seeds (perplexity 3.62 vs 3.02), while LoRA reached 1.98. The 198× larger budget was worth it.
+- **Preference alignment was nearly free** — single-epoch DPO in ~2 minutes at 4.7 GB peak
 - **Fine-tuning changed style measurably on held-out probes** even with 1,000 samples: **+21% response length, +67% unique words, −36% sentence count** for DPO against base
 - **Zero cost** — no API fees, no human labelling, ~200 Colab compute units end to end
 - **4× faster than planned** — 7 days against a 28-day schedule
@@ -610,7 +612,7 @@ I build LLM and multi-agent systems, and I specialise in the part most teams ski
 
 ### 📈 Technical Highlights
 - **Seed variance quantified** — the same SemEval architecture scored 0.5053–0.6554 (mean Pearson r) across seeds, which bounds what any single run proves
-- **5.5× lower validation loss than the control** — LoRA against prompt tuning on identical data, at zero API cost
+- **LoRA cut perplexity from 3.02 to 1.98** on held-out instructions, three seeds, after a self-audit replaced an inflated 5.5× claim
 - **33.3-point leakage gap quantified** — and the lower number published
 - **210+ country-name variants reconciled** — DEFT, the step that made a four-source join possible
 - **83.9% quality pass rate** — synthetic data filtering pipeline
