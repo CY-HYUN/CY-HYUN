@@ -185,7 +185,27 @@ I build LLM and multi-agent systems, and I specialise in the part most teams ski
 
 ---
 
-### 📡 4. Paper Radar — Weekly Literature Tracker (public since Oct 2026)
+### 🚢 4. rag-golden-serve — The RAG Pipeline Served, Observed and Deployed (Nov 2026)
+**rag-golden-eval's pipeline as a service, with the golden set that measured it now gating every change** — a pull request that broke retrieval was refused before merge
+
+**Challenge:** An evaluated pipeline is not yet a service. It has to be served, watched, shipped and rolled back, and the evaluation set should still stop a bad change.
+
+**My Solution:**
+- ⚡ **Serving measured on a GPU**: Qwen2.5-0.5B-Instruct behind vLLM on a free Colab T4, 512 tokens in and 128 out, three repeats: **143 output tokens/s** at 1 concurrent request and **1,280** at 32; time to first token p95 64 ms and 991 ms
+- 📊 **An alert seen both silent and firing**: Prometheus, Grafana and OpenTelemetry on the service; the 5xx alert stayed inactive through 10 minutes of traffic, went pending 10 s after the model server was stopped and fired after 70 s
+- 🧪 **A prompt change measured, then rejected**: a refusal-first prompt declined 18 of 21 unanswerable questions (v1: 11) but also 59 of 119 answerable ones (v1: 25), so v1 stays; both versions live in Langfuse prompt management, and each answer's span links to the version that produced it
+- ☸️ **Deploy and roll back from code**: Terraform creates a local kind cluster and namespace; Helm installs the service, upgrades it to a new image and rolls it back (`/healthz` reported commit `7346611`, then `d7b5925`, then `7346611` again)
+- 🚦 **The golden set as a merge gate**: GitHub Actions computes recall@5 on the 119 answerable questions through the same function `/ask` uses; a pull request that dropped it from 91/119 to 48/119 passed the unit tests and the cluster install, and was refused by the required check
+
+**Tech Stack:** Python, FastAPI, vLLM, llama.cpp, Docker Compose, Prometheus, Grafana, OpenTelemetry, Langfuse, Kubernetes (kind), Helm, Terraform, GitHub Actions
+
+**Scope, stated honestly:** The serving numbers come from one small model on a free GPU. The deployed stack runs on a laptop CPU (generation 37 s p50) and a local cluster, not in the cloud, and answer quality is not re-scored here.
+
+[![GitHub](https://img.shields.io/badge/View_Project-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/CY-HYUN/rag-golden-serve)
+
+---
+
+### 📡 5. Paper Radar — Weekly Literature Tracker (public since Oct 2026)
 **Matches new arXiv papers and Semantic Scholar citations to a ledger of open problems** on a schedule; by default no LLM runs in the weekly job
 
 **Challenge:** Follow new research for a short list of open problems every week without reading the whole feed, and without any problem text leaving the machine.
@@ -210,7 +230,7 @@ I build LLM and multi-agent systems, and I specialise in the part most teams ski
 
 ---
 
-### 🧾 5. paper2agent-paper-check — Does an Agent-Built Tool Still Match the Paper? (Nov 2026)
+### 🧾 6. paper2agent-paper-check — Does an Agent-Built Tool Still Match the Paper? (Nov 2026)
 **A second check against the paper's own tables** for the MCP tools Paper2Agent builds from research repositories
 
 **Challenge:** Paper2Agent (Miao et al., Nature 2026) verifies each tool it builds against a run of the repository's own code. If that code has drifted from the paper, both sides move together and the check still passes. Paper2Agent says so itself: a delivery does not claim that the paper has been reproduced.
@@ -229,7 +249,7 @@ I build LLM and multi-agent systems, and I specialise in the part most teams ski
 
 ---
 
-### 🏅 6. SemEval 2026 Task 2 — Emotion Prediction (Oct 2025 – Jan 2026)
+### 🏅 7. SemEval 2026 Task 2 — Emotion Prediction (Oct 2025 – Jan 2026)
 **Validation mean Pearson r 0.6554** — international NLP competition; the competition metric (CCC) was not measured
 
 **Challenge:** Predict emotional response (valence and arousal) from temporal sequences of a user's posts, where any single post carries little signal without the user's history.
@@ -267,7 +287,7 @@ I build LLM and multi-agent systems, and I specialise in the part most teams ski
 
 ---
 
-### 🔍 7. QoE Prediction — the Leakage Analysis That Changed the Answer (Oct – Dec 2025)
+### 🔍 8. QoE Prediction — the Leakage Analysis That Changed the Answer (Oct – Dec 2025)
 **33.3-point gap** — where the real result is the integrity work
 *Télécom SudParis (IP Paris) MSc coursework · supervised project*
 
@@ -297,7 +317,7 @@ I build LLM and multi-agent systems, and I specialise in the part most teams ski
 
 ---
 
-### 🌍 8. DEFT — Defense Export Market Analysis (Sep – Dec 2024)
+### 🌍 9. DEFT — Defense Export Market Analysis (Sep – Dec 2024)
 **102,188 records, 170 countries scored** — multi-source ETL and feasibility scoring
 
 **Challenge:** Combine economic, political and conflict indicators into a usable market-feasibility view, when the three source databases disagree about what a country is even called.
@@ -329,7 +349,7 @@ I build LLM and multi-agent systems, and I specialise in the part most teams ski
 
 ---
 
-### 📈 9. Agricultural Price Forecasting (Nov – Dec 2024)
+### 📈 10. Agricultural Price Forecasting (Nov – Dec 2024)
 **65,120 daily price rows · 17 commodities · 52-week horizon** — price forecasting for military food procurement
 
 **Challenge:** Forecast Korean agricultural retail prices far enough ahead to change purchasing decisions, across commodities whose seasonality has almost nothing in common. 7-person team, 8 weeks.
@@ -357,7 +377,7 @@ I build LLM and multi-agent systems, and I specialise in the part most teams ski
 
 ---
 
-### 📺 10. YouTube Analytics — Korean Content Strategy (Jul – Sep 2024)
+### 📺 11. YouTube Analytics — Korean Content Strategy (Jul – Sep 2024)
 **2,125 videos** — statistical analysis across 15 channels and 3 categories
 
 **Challenge:** Turn channel performance data into recommendations a creator could act on.
@@ -389,7 +409,7 @@ I build LLM and multi-agent systems, and I specialise in the part most teams ski
 
 ---
 
-### 🏡 11. Korean Real Estate — Market Analysis (Jul – Sep 2024)
+### 🏡 12. Korean Real Estate — Market Analysis (Jul – Sep 2024)
 **Geospatial price modelling** across Korean regions
 
 **Challenge:** Assemble a picture of the Seoul market that holds together — listings, macro indicators and city open data all come from different places, in different shapes, with Korean column names that don't match across sources.
@@ -413,7 +433,7 @@ I build LLM and multi-agent systems, and I specialise in the part most teams ski
 
 ---
 
-### 🎬 12. Movie Trip — Full-Stack Travel Platform (Dec 2025)
+### 🎬 13. Movie Trip — Full-Stack Travel Platform (Dec 2025)
 **Next.js 14 + TypeScript** — film locations, route planning and reviews
 
 **Challenge:** Build a complete product, not a notebook — authentication, persistence, state management and maps, deployed as one application.
@@ -433,7 +453,7 @@ I build LLM and multi-agent systems, and I specialise in the part most teams ski
 
 ---
 
-### 🏢 13. Insurance SOA — Multi-Protocol Service Architecture (Dec 2025 – Jan 2026)
+### 🏢 14. Insurance SOA — Multi-Protocol Service Architecture (Dec 2025 – Jan 2026)
 **4 protocols, one gateway** — REST · SOAP · gRPC · GraphQL
 *Télécom SudParis (IP Paris) MSc coursework · service-oriented architecture module*
 
@@ -577,6 +597,10 @@ I build LLM and multi-agent systems, and I specialise in the part most teams ski
 - AWS Bedrock — model access in the internship's agent pipeline
 - Docker, Linux — containerised environments
 - Flask, FastAPI, Streamlit — API serving and interactive dashboards
+- vLLM — open-model serving benchmark on a Colab T4 *(rag-golden-serve)*
+- Kubernetes (kind), Helm, Terraform — local deploy, rollout and rollback from code *(rag-golden-serve)*
+- Prometheus, Grafana, OpenTelemetry, Langfuse — metrics, alerting, traces and prompt versions *(rag-golden-serve)*
+- GitHub Actions — a retrieval check as a required status on every pull request *(rag-golden-serve)*
 
 **Testing**
 - pytest — fixture tests, strict xfail for documented gaps
