@@ -210,7 +210,26 @@ I build LLM and multi-agent systems, and I specialise in the part most teams ski
 
 ---
 
-### 🏅 5. SemEval 2026 Task 2 — Emotion Prediction (Oct 2025 – Jan 2026)
+### 🧾 5. paper2agent-paper-check — Does an Agent-Built Tool Still Match the Paper? (Nov 2026)
+**A second check against the paper's own tables** for the MCP tools Paper2Agent builds from research repositories
+
+**Challenge:** Paper2Agent (Miao et al., Nature 2026) verifies each tool it builds against a run of the repository's own code. If that code has drifted from the paper, both sides move together and the check still passes. Paper2Agent says so itself: a delivery does not claim that the paper has been reproduced.
+
+**My Solution:**
+- 📏 **The paper's printed numbers as a second reference**, typed in from its tables and compared with each tool's output
+- 🔎 **bm25s (pilot)**: the generated tool equals a direct run of bm25s in all **40** paper cells, all within **0.15** points of the printed NDCG@10, so **0 tools caught**
+- 📉 **VADER, a repository that drifted from its paper**: the tool passes Paper2Agent's own tests (self-reported) and misses the paper's Pearson r on **2 of 4** corpora (tweets 0.872 vs 0.881, NYT editorials 0.503 vs 0.492). The 2014 code in the repository's own archive reproduces both
+- 🕰️ **When it drifted**: 38 of the 42 commits that touched the package were scored; on tweets the score moves from 0.881 at the first public commit to 0.872 by May 2020 in small steps, with no single cause
+
+**Tech Stack:** Python, Claude Code, MCP, Paper2Agent, uv
+
+**Scope, stated honestly:** Two repositories, one of which drifted: this shows the gap can happen, not how often. The paper's numbers were typed in by hand and read by one person.
+
+[![GitHub](https://img.shields.io/badge/View_Project-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/CY-HYUN/paper2agent-paper-check)
+
+---
+
+### 🏅 6. SemEval 2026 Task 2 — Emotion Prediction (Oct 2025 – Jan 2026)
 **Validation mean Pearson r 0.6554** — international NLP competition; the competition metric (CCC) was not measured
 
 **Challenge:** Predict emotional response (valence and arousal) from temporal sequences of a user's posts, where any single post carries little signal without the user's history.
@@ -248,7 +267,7 @@ I build LLM and multi-agent systems, and I specialise in the part most teams ski
 
 ---
 
-### 🔍 6. QoE Prediction — the Leakage Analysis That Changed the Answer (Oct – Dec 2025)
+### 🔍 7. QoE Prediction — the Leakage Analysis That Changed the Answer (Oct – Dec 2025)
 **33.3-point gap** — where the real result is the integrity work
 *Télécom SudParis (IP Paris) MSc coursework · supervised project*
 
@@ -278,7 +297,7 @@ I build LLM and multi-agent systems, and I specialise in the part most teams ski
 
 ---
 
-### 🌍 7. DEFT — Defense Export Market Analysis (Sep – Dec 2024)
+### 🌍 8. DEFT — Defense Export Market Analysis (Sep – Dec 2024)
 **102,188 records, 170 countries scored** — multi-source ETL and feasibility scoring
 
 **Challenge:** Combine economic, political and conflict indicators into a usable market-feasibility view, when the three source databases disagree about what a country is even called.
@@ -310,7 +329,7 @@ I build LLM and multi-agent systems, and I specialise in the part most teams ski
 
 ---
 
-### 📈 8. Agricultural Price Forecasting (Nov – Dec 2024)
+### 📈 9. Agricultural Price Forecasting (Nov – Dec 2024)
 **65,120 daily price rows · 17 commodities · 52-week horizon** — price forecasting for military food procurement
 
 **Challenge:** Forecast Korean agricultural retail prices far enough ahead to change purchasing decisions, across commodities whose seasonality has almost nothing in common. 7-person team, 8 weeks.
@@ -338,7 +357,7 @@ I build LLM and multi-agent systems, and I specialise in the part most teams ski
 
 ---
 
-### 📺 9. YouTube Analytics — Korean Content Strategy (Jul – Sep 2024)
+### 📺 10. YouTube Analytics — Korean Content Strategy (Jul – Sep 2024)
 **2,125 videos** — statistical analysis across 15 channels and 3 categories
 
 **Challenge:** Turn channel performance data into recommendations a creator could act on.
@@ -370,7 +389,7 @@ I build LLM and multi-agent systems, and I specialise in the part most teams ski
 
 ---
 
-### 🏡 10. Korean Real Estate — Market Analysis (Jul – Sep 2024)
+### 🏡 11. Korean Real Estate — Market Analysis (Jul – Sep 2024)
 **Geospatial price modelling** across Korean regions
 
 **Challenge:** Assemble a picture of the Seoul market that holds together — listings, macro indicators and city open data all come from different places, in different shapes, with Korean column names that don't match across sources.
@@ -394,7 +413,7 @@ I build LLM and multi-agent systems, and I specialise in the part most teams ski
 
 ---
 
-### 🎬 11. Movie Trip — Full-Stack Travel Platform (Dec 2025)
+### 🎬 12. Movie Trip — Full-Stack Travel Platform (Dec 2025)
 **Next.js 14 + TypeScript** — film locations, route planning and reviews
 
 **Challenge:** Build a complete product, not a notebook — authentication, persistence, state management and maps, deployed as one application.
@@ -414,7 +433,7 @@ I build LLM and multi-agent systems, and I specialise in the part most teams ski
 
 ---
 
-### 🏢 12. Insurance SOA — Multi-Protocol Service Architecture (Dec 2025 – Jan 2026)
+### 🏢 13. Insurance SOA — Multi-Protocol Service Architecture (Dec 2025 – Jan 2026)
 **4 protocols, one gateway** — REST · SOAP · gRPC · GraphQL
 *Télécom SudParis (IP Paris) MSc coursework · service-oriented architecture module*
 
